@@ -342,3 +342,6 @@ footer a{color:var(--accent);font-weight:800;text-decoration:none}
     transition-duration:.01ms!important}
   .reveal{opacity:1}
 }
+
+/* hidden must always win over component display rules */
+[hidden]{display:none!important}
