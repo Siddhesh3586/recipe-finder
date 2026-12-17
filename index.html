@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recipe Finder — What should we cook today?</title>
+<meta name="description" content="Find a recipe by name, ingredient or what is already in your fridge. Step-by-step cooking mode, serving scaler, favourites and a shopping list — free, no sign-up.">
+<meta name="theme-color" content="#faf3e7">
+<meta property="og:title" content="Recipe Finder — What should we cook today?">
+<meta property="og:description" content="24 hand-picked recipes, fridge-ingredient matching, cooking mode with timer, and a one-tap shopping list.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b3401e'/%3E%3Ccircle cx='50' cy='50' r='32' fill='%23faf3e7'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23e9a13b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="Recipe Finder home">
+    <span class="logo" aria-hidden="true"><i></i></span>
+    <span><strong>Rasoi</strong><small>Recipe Finder</small></span>
+  </a>
+  <nav class="top-actions" aria-label="Quick actions">
+    <button class="icon-btn" id="shoppingBtn" type="button" aria-label="Open shopping list" title="Shopping list">🧺<span class="badge" id="shopBadge" hidden>0</span></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Dark / light">🌙</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero reveal">
+    <p class="eyebrow">24 hand-picked recipes · no sign-up</p>
+    <h1>What should we<br><em>cook today?</em></h1>
+    <p class="hero-sub">Search a dish, tap what is already in your fridge, or let fate decide. Then cook it step by step — with a timer, scaled ingredients and a shopping list.</p>
+
+    <div class="search-row">
+      <label class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="Try “paneer”, “pasta” or “egg”…" autocomplete="off" aria-label="Search recipes by name or ingredient">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <button class="surprise" id="surpriseBtn" type="button">🎲 Surprise me</button>
+    </div>
+
+    <div class="stats" aria-label="Library statistics">
+      <div><strong data-count id="statRecipes">0</strong><span>recipes</span></div>
+      <div><strong data-count id="statQuick">0</strong><span>under 20 min</span></div>
+      <div><strong data-count id="statFavs">0</strong><span>your favourites</span></div>
+      <div><strong data-count id="statCooked">0</strong><span>times cooked</span></div>
+    </div>
+  </section>
+
+  <!-- FRIDGE FINDER -->
+  <section class="card fridge reveal" aria-labelledby="fridgeTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="fridgeTitle">🧊 What&rsquo;s in your fridge?</h2>
+        <p class="muted">Tap ingredients you have — we rank recipes by how much you already own.</p>
+      </div>
+      <button class="text-btn" id="fridgeClear" type="button" hidden>Clear</button>
+    </div>
+    <div class="chips" id="fridgeChips" role="group" aria-label="Common ingredients"></div>
+    <p class="fridge-note" id="fridgeNote" hidden></p>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters reveal" aria-label="Recipe filters">
+    <div class="chips scroll-chips" id="cuisineChips" role="group" aria-label="Cuisine"></div>
+    <div class="filter-row">
+      <label class="select-wrap"><span>Meal</span>
+        <select id="mealSelect" aria-label="Meal type">
+          <option value="all">All meals</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snack">Snack</option>
+          <option value="Dessert">Dessert</option>
+        </select>
+      </label>
+      <label class="select-wrap"><span>Max time</span>
+        <select id="timeSelect" aria-label="Maximum cooking time">
+          <option value="999">Any time</option>
+          <option value="15">≤ 15 min</option>
+          <option value="20">≤ 20 min</option>
+          <option value="30">≤ 30 min</option>
+          <option value="45">≤ 45 min</option>
+        </select>
+      </label>
+      <label class="select-wrap"><span>Sort</span>
+        <select id="sortSelect" aria-label="Sort recipes">
+          <option value="match">Best match</option>
+          <option value="quick">Quickest first</option>
+          <option value="easy">Easiest first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="toggle-row">
+      <button class="toggle" id="vegToggle" type="button" aria-pressed="false"><span class="veg-dot" aria-hidden="true"></span>Veg only</button>
+      <button class="toggle" id="favToggle" type="button" aria-pressed="false">♥ Favourites</button>
+      <button class="toggle" id="mineToggle" type="button" aria-pressed="false">✎ My recipes</button>
+      <span class="result-count" id="resultCount" role="status"></span>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section id="recentSection" class="reveal" hidden aria-labelledby="recentTitle">
+    <h2 class="section-title" id="recentTitle">Recently viewed</h2>
+    <div class="recent-row" id="recentRow"></div>
+  </section>
+
+  <!-- GRID -->
+  <section aria-labelledby="gridTitle">
+    <h2 class="section-title reveal" id="gridTitle">Recipes</h2>
+    <div class="grid" id="recipeGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-plate" aria-hidden="true">🍽️</div>
+      <h3>Nothing on this plate</h3>
+      <p>No recipe matches those filters yet. Loosen one — or add the dish yourself.</p>
+      <div class="empty-actions">
+        <button class="primary small" id="resetFiltersBtn" type="button">Reset filters</button>
+        <button class="ghost small" id="emptyAddBtn" type="button">+ Add my recipe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD RECIPE -->
+  <section class="card reveal" aria-labelledby="addTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="addTitle">✎ Add your own recipe</h2>
+        <p class="muted">Maa ke haath ka secret? Save it here — it stays in your browser.</p>
+      </div>
+      <button class="ghost small" id="toggleAddBtn" type="button" aria-expanded="false">Open form</button>
+    </div>
+    <form id="addForm" hidden novalidate>
+      <div class="grid2">
+        <label>Dish name *<input id="fName" required maxlength="60" placeholder="e.g. Aloo Paratha"></label>
+        <label>Emoji<input id="fEmoji" maxlength="4" placeholder="🫓" aria-label="Emoji for your recipe"></label>
+      </div>
+      <div class="grid3">
+        <label>Cuisine
+          <select id="fCuisine"><option>Indian</option><option>Italian</option><option>Chinese</option><option>Mexican</option><option>Continental</option><option>Other</option></select>
+        </label>
+        <label>Meal
+          <select id="fMeal"><option>Breakfast</option><option>Lunch</option><option selected>Dinner</option><option>Snack</option><option>Dessert</option></select>
+        </label>
+        <label>Time (min)<input id="fTime" type="number" min="1" max="600" value="30" inputmode="numeric"></label>
+      </div>
+      <div class="grid3">
+        <label>Servings<input id="fServings" type="number" min="1" max="50" value="2" inputmode="numeric"></label>
+        <label>Difficulty
+          <select id="fDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+        </label>
+        <label class="check-label"><input id="fVeg" type="checkbox" checked> Vegetarian</label>
+      </div>
+      <label>Short description<input id="fDesc" maxlength="140" placeholder="One tasty line about this dish"></label>
+      <label>Ingredients * <small class="muted">one per line — “2 cup flour” scales with servings</small>
+        <textarea id="fIngredients" rows="5" required placeholder="2 cup whole wheat flour&#10;3 potato, boiled&#10;1 tsp salt"></textarea>
+      </label>
+      <label>Steps * <small class="muted">one step per line</small>
+        <textarea id="fSteps" rows="5" required placeholder="Knead the flour into a soft dough.&#10;Mash potato with salt and spices.&#10;Roll, fill, and roast on a hot tawa."></textarea>
+      </label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="primary" type="submit">Save my recipe</button>
+    </form>
+  </section>
+
+  <footer>
+    Rasoi · Recipe Finder — built by <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Siddhesh</a>.
+    Favourites, your recipes and shopping list live only in your browser.
+  </footer>
+</main>
+
+<!-- RECIPE DETAIL -->
+<div class="overlay" id="detailOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <button class="sheet-close" id="detailClose" type="button" aria-label="Close recipe">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- SHOPPING LIST -->
+<div class="overlay" id="shopOverlay" hidden>
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+    <button class="sheet-close" id="shopClose" type="button" aria-label="Close shopping list">✕</button>
+    <h2 id="shopTitle">🧺 Shopping list</h2>
+    <p class="muted" id="shopSub">Ingredients you added from recipes.</p>
+    <ul class="shop-list" id="shopList"></ul>
+    <div class="empty mini" id="shopEmpty" hidden>
+      <div class="empty-plate" aria-hidden="true">🧺</div>
+      <p>Your basket is empty. Open any recipe and tap “Add to shopping list”.</p>
+    </div>
+    <div class="shop-actions">
+      <button class="primary small" id="copyShopBtn" type="button">📋 Copy list</button>
+      <button class="ghost small" id="clearCheckedBtn" type="button">Clear ticked</button>
+      <button class="ghost small danger" id="clearShopBtn" type="button">Clear all</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
