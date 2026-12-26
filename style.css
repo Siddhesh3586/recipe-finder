@@ -345,3 +345,350 @@ footer a{color:var(--accent);font-weight:800;text-decoration:none}
 
 /* hidden must always win over component display rules */
 [hidden]{display:none!important}
+
+/* ============================================================
+   IDENTITY — Masala Dabba Kitchen (Uniqueness Batch 8, 2026-12-26)
+   Steel spice-tin on a dark slate counter: turmeric + chilli red
+   + curry-leaf green, circular spice-dot motif, tin-lid cards
+   with coloured top bands, ingredient chips as little spice jars.
+   Rounded system bold headings (no Georgia), square/soft-small
+   radius, no pill template, no purple-blue gradient, no blur.
+   Override layer only — features/IDs/keys/content untouched.
+   Distinct from RecallCards (walnut drawer / ruled index cards):
+   this is brushed steel + spice colours, no wood, no ruled lines.
+   ============================================================ */
+:root{
+  --counter:#232a2e; --counter2:#2b3236;
+  --tin:#fffaf0; --tin2:#f3ead8; --tin-ink:#2a2118; --tin-muted:#6f6152;
+  --steel:#8d979d; --steel-dark:#3a4247; --steel-line:#c9cdd0;
+  --turmeric:#e39a00; --chilli:#c1271b; --curry:#2e7d32;
+  --mustard:#8a6d1f; --coriander:#7a4a21; --paprika:#d35400;
+  --round:ui-rounded,'SF Pro Rounded','Hiragino Maru Gothic ProN',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:var(--counter); --card:var(--tin); --card2:var(--tin2);
+  --text:#f2ede3; --muted:#b9beb9; --border:#454f55;
+  --accent:var(--chilli); --accent2:var(--paprika); --accent-soft:#fbe3d3;
+  --saffron:var(--turmeric); --olive:var(--curry); --olive-soft:#e2efdc;
+  --shadow:0 2px 0 rgba(0,0,0,.35),0 16px 30px -18px rgba(0,0,0,.7);
+}
+body.dark{
+  --counter:#161b1e; --counter2:#1e2529;
+  --tin:#262e33; --tin2:#30393f; --tin-ink:#f2ede3; --tin-muted:#b9beb9;
+  --steel:#7d878d; --steel-dark:#454f55; --steel-line:#454f55;
+  --bg:var(--counter); --card:var(--tin); --card2:var(--tin2);
+  --text:#f2ede3; --muted:#a9b0aa; --border:#3d474d;
+  --accent:#e05244; --accent2:#e87c3a; --accent-soft:#3d241c;
+  --olive-soft:#24351f;
+  --shadow:0 2px 0 rgba(0,0,0,.5),0 16px 30px -18px rgba(0,0,0,.85);
+}
+body{
+  font-family:var(--round);
+  background:
+    radial-gradient(circle 3px at 18px 18px,rgba(227,154,0,.20) 98%,transparent),
+    radial-gradient(circle 3px at 54px 42px,rgba(193,39,27,.18) 98%,transparent),
+    radial-gradient(circle 3px at 90px 18px,rgba(46,125,50,.20) 98%,transparent),
+    linear-gradient(180deg,var(--counter2),var(--counter) 340px);
+  background-size:108px 72px,108px 72px,108px 72px,100% 100%;
+  color:var(--text);
+}
+body::before{display:none;animation:none}
+::selection{background:var(--turmeric);color:#2a1c00}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px;border-radius:4px}
+
+/* headings — rounded, tight, heavy; Georgia gone everywhere */
+.brand strong,.hero h1,.card h2,.section-title,.recipe h3,.empty h3,
+.detail-head h2,.sheet h3,.stats strong,.timer-display,.steps .num,
+.recent-chip,.chip,.toggle,.primary,.ghost,.surprise{
+  font-family:var(--round);font-weight:850;letter-spacing:-.025em;
+}
+.reveal{animation:dabbaLift .7s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes dabbaLift{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ---------- topbar: brushed-steel band ---------- */
+.topbar{
+  background:linear-gradient(180deg,#394247,#2b3236);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-bottom:4px solid var(--turmeric);
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.8);
+}
+body.dark .topbar{background:linear-gradient(180deg,#262e33,#1a2024)}
+.brand{color:#f7f1e3}
+.brand strong{font-size:22px}
+.brand small{color:var(--turmeric);letter-spacing:.22em}
+.logo{
+  border-radius:50%;border:3px solid var(--steel);
+  background:radial-gradient(circle at 50% 50%,var(--turmeric) 0 34%,#b97a00 35% 46%,#394247 47% 100%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.45),0 8px 16px -8px rgba(0,0,0,.8);
+}
+.logo i{width:15px;height:15px;background:var(--chilli);box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 0 0 3px #f7f1e3}
+.brand:hover .logo{transform:rotate(16deg) scale(1.06)}
+.icon-btn{
+  border:2px solid var(--steel-dark);background:#394247;color:#f7f1e3;border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(0,0,0,.8)}
+.badge{background:var(--chilli);border:2px solid #f7f1e3;border-radius:50%;color:#fff}
+
+/* ---------- hero: open dabba lid ---------- */
+.hero{
+  border-radius:12px;padding:22px 24px 26px;color:#f7f1e3;
+  background:
+    radial-gradient(circle 90px at 92% 8%,rgba(227,154,0,.20) 98%,transparent),
+    radial-gradient(circle 60px at 4% 96%,rgba(46,125,50,.22) 98%,transparent),
+    linear-gradient(180deg,#394247,#262e33 58%,#1d2428);
+  border:2px solid var(--steel-dark);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.25),0 26px 44px -22px rgba(0,0,0,.85);
+}
+.hero::before,.hero::after{display:none;animation:none}
+.spice-row{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 18px}
+.spice-row i{
+  width:46px;height:46px;border-radius:50%;flex:0 0 auto;
+  border:4px solid var(--steel);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.35),inset 0 -5px 7px rgba(0,0,0,.4),0 8px 14px -8px rgba(0,0,0,.85);
+}
+.spice-row i:nth-child(1){background:radial-gradient(circle at 38% 34%,#f6c453,var(--turmeric) 62%,#a86e00)}
+.spice-row i:nth-child(2){background:radial-gradient(circle at 38% 34%,#e8685a,var(--chilli) 62%,#7d150c)}
+.spice-row i:nth-child(3){background:radial-gradient(circle at 38% 34%,#6db56f,var(--curry) 62%,#174d1b)}
+.spice-row i:nth-child(4){background:radial-gradient(circle at 38% 34%,#c9a24a,var(--mustard) 62%,#5c470f)}
+.spice-row i:nth-child(5){background:radial-gradient(circle at 38% 34%,#b07a45,var(--coriander) 62%,#4a2b10)}
+.spice-row i:nth-child(6){background:radial-gradient(circle at 38% 34%,#f08a4b,var(--paprika) 62%,#8a3400)}
+.spice-row i:nth-child(7){background:radial-gradient(circle at 38% 34%,#e8e2d2,#cfc4a8 62%,#8f8468)}
+.eyebrow{color:var(--turmeric);letter-spacing:.2em}
+.hero h1{font-size:clamp(38px,8.5vw,60px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--turmeric)}
+.hero-sub{color:rgba(247,241,227,.86)}
+.search-box{
+  background:var(--tin);color:var(--tin-ink);border-radius:8px;
+  border:2px solid var(--steel);border-bottom:5px solid var(--turmeric);
+  box-shadow:0 16px 28px -16px rgba(0,0,0,.8);
+}
+.search-box:focus-within{box-shadow:0 18px 30px -16px rgba(0,0,0,.8),0 0 0 4px rgba(227,154,0,.4)}
+.search-box input{color:var(--tin-ink);font-family:var(--round);font-weight:650}
+.search-box kbd{background:var(--tin2);border-color:var(--steel-line);border-radius:4px;color:var(--tin-muted)}
+.surprise{
+  border:2px solid var(--turmeric);background:var(--chilli);color:#fff;border-radius:8px;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 12px 22px -12px rgba(193,39,27,.9);
+}
+.surprise:hover{transform:translateY(-2px) rotate(-1deg);background:#a81f14}
+.stats div{
+  background:rgba(255,255,255,.05);border:2px solid rgba(141,151,157,.55);
+  border-top:6px solid var(--turmeric);border-radius:8px;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.stats div:nth-child(2){border-top-color:var(--chilli)}
+.stats div:nth-child(3){border-top-color:var(--curry)}
+.stats div:nth-child(4){border-top-color:var(--paprika)}
+.stats strong{font-size:28px}
+.stats span{color:rgba(247,241,227,.78)}
+
+/* ---------- tin trays (fridge / add-recipe cards) ---------- */
+.card{
+  background:var(--tin);color:var(--tin-ink);
+  border:2px solid var(--steel-dark);border-top:10px solid var(--curry);
+  border-radius:10px;box-shadow:var(--shadow),inset 0 0 0 4px rgba(141,151,157,.14);
+}
+.card .muted{color:var(--tin-muted)}
+.card h2{font-size:23px}
+.text-btn{color:var(--chilli);font-family:var(--round)}
+.fridge-note{
+  background:var(--olive-soft);border:2px dashed var(--curry);border-radius:8px;color:var(--tin-ink);
+}
+
+/* ingredient chips = little spice jars: steel body, coloured lid rim + spice dot */
+.chip{
+  position:relative;border:2px solid var(--steel-dark);border-top:6px solid var(--turmeric);
+  background:var(--tin);color:var(--tin-ink);
+  padding:9px 14px 9px 30px;border-radius:12px 12px 7px 7px;font-size:14px;
+  box-shadow:0 5px 10px -7px rgba(0,0,0,.55);
+  transition:box-shadow .25s,background .25s,color .25s,border-color .25s;
+}
+.chip::before{
+  content:"";position:absolute;left:10px;top:50%;width:12px;height:12px;border-radius:50%;
+  transform:translateY(-50%);background:var(--turmeric);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 0 0 2px var(--steel-line);
+}
+.chips .chip:nth-child(5n+2){border-top-color:var(--chilli)}
+.chips .chip:nth-child(5n+2)::before{background:var(--chilli)}
+.chips .chip:nth-child(5n+3){border-top-color:var(--curry)}
+.chips .chip:nth-child(5n+3)::before{background:var(--curry)}
+.chips .chip:nth-child(5n+4){border-top-color:var(--mustard)}
+.chips .chip:nth-child(5n+4)::before{background:var(--mustard)}
+.chips .chip:nth-child(5n+5){border-top-color:var(--paprika)}
+.chips .chip:nth-child(5n+5)::before{background:var(--paprika)}
+.chip:hover{transform:none;box-shadow:0 9px 16px -9px rgba(0,0,0,.65)}
+.chip.on{
+  background:var(--curry);border-color:#174d1b;border-top-color:#174d1b;color:#fff;
+  box-shadow:0 10px 18px -10px rgba(46,125,50,.9);
+}
+.chip.on::before{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+/* cuisine chips: steel counter tabs, chilli when chosen */
+.chip.cuisine{border-radius:7px;padding-left:30px}
+.chip.cuisine.on{background:var(--chilli);border-color:#7d150c;border-top-color:#7d150c;color:#fff}
+
+/* ---------- filters ---------- */
+.select-wrap{color:var(--muted)}
+select,input,textarea{
+  border:2px solid var(--steel-dark);border-radius:8px;
+  background:var(--tin);color:var(--tin-ink);font-family:var(--round);
+}
+select:focus,input:focus,textarea:focus{border-color:var(--turmeric);box-shadow:0 0 0 4px rgba(227,154,0,.32)}
+.toggle{
+  border:2px solid var(--steel-dark);background:var(--tin);color:var(--tin-ink);
+  border-radius:7px;padding:10px 15px;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.toggle:hover{transform:none}
+.toggle.on{background:#2b3236;border-color:var(--turmeric);color:#f7f1e3;animation:none}
+body.dark .toggle.on{background:var(--chilli);border-color:var(--turmeric)}
+.result-count{color:var(--muted)}
+
+/* ---------- section titles: steel label plates ---------- */
+.section-title{
+  display:inline-block;font-size:24px;color:#f7f1e3;
+  background:#394247;border:2px solid var(--steel-dark);border-left:10px solid var(--turmeric);
+  border-radius:7px;padding:7px 16px 7px 13px;margin:2px 0 16px;
+  box-shadow:0 10px 18px -12px rgba(0,0,0,.8);
+}
+.recent-chip{
+  border:2px solid var(--steel-dark);border-top:6px solid var(--paprika);
+  background:var(--tin);color:var(--tin-ink);border-radius:9px;
+}
+.recent-chip small{color:var(--tin-muted)}
+
+/* ---------- recipe cards = tin lids ---------- */
+.recipe{
+  background:var(--tin);color:var(--tin-ink);
+  border:2px solid var(--steel-dark);border-radius:10px;
+  padding:30px 19px 19px;animation:none;
+  box-shadow:var(--shadow),inset 0 0 0 4px rgba(141,151,157,.13);
+  transition:box-shadow .3s,border-color .25s;
+  overflow:hidden;
+}
+.recipe::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:13px;
+  background:var(--turmeric);border-bottom:2px solid var(--steel-dark);
+}
+.grid .recipe:nth-child(5n+2)::before{background:var(--chilli)}
+.grid .recipe:nth-child(5n+3)::before{background:var(--curry)}
+.grid .recipe:nth-child(5n+4)::before{background:var(--mustard)}
+.grid .recipe:nth-child(5n+5)::before{background:var(--paprika)}
+.recipe:hover{
+  transform:translateY(-4px);border-color:var(--steel);
+  box-shadow:0 24px 38px -18px rgba(0,0,0,.75),inset 0 0 0 4px rgba(141,151,157,.13);
+}
+.recipe h3{font-size:21px;line-height:1.18}
+.recipe p{color:var(--tin-muted)}
+/* plate = round spice tin with steel rim */
+.plate{
+  border:4px solid var(--steel);border-radius:50%;
+  background:radial-gradient(circle at 42% 36%,#fffdf6 0 52%,var(--tin2) 53% 78%,#d8cdb4 100%);
+  box-shadow:inset 0 3px 6px rgba(255,255,255,.7),inset 0 -5px 8px rgba(90,60,20,.25),0 10px 16px -10px rgba(0,0,0,.65);
+}
+body.dark .plate{background:radial-gradient(circle at 42% 36%,#3d474d 0 52%,#2b3236 53% 78%,#1d2428 100%)}
+.recipe:hover .plate{transform:rotate(-8deg) scale(1.07)}
+.fav-btn{
+  border:2px solid var(--steel-dark);background:var(--tin2);color:var(--tin-muted);border-radius:8px;
+}
+.fav-btn.on{background:var(--chilli);border-color:#7d150c;color:#fff}
+.tag{
+  background:var(--tin2);color:var(--tin-ink);border:1.5px solid var(--steel-line);
+  border-radius:4px;padding:3px 8px;
+}
+.tag.hot{background:#fbe3d3;color:#8a1d10;border-color:#e8b49a}
+.tag.veg{background:var(--olive-soft);color:#1d5c22;border-color:#a9cba0}
+body.dark .tag.hot{background:#3d241c;color:#f0a08e}
+body.dark .tag.veg{color:#a9d69e}
+.match-bar small{color:var(--curry)}
+body.dark .match-bar small{color:#a9d69e}
+.bar{height:9px;border-radius:4px;background:var(--tin2);border:1px solid var(--steel-line)}
+.bar i{border-radius:3px;background:repeating-linear-gradient(90deg,var(--curry) 0 10px,var(--turmeric) 10px 20px)}
+.cooked-note{color:var(--chilli)}
+
+/* ---------- buttons / empty / form ---------- */
+.primary{
+  border-radius:8px;background:var(--chilli);color:#fff;
+  border:2px solid #7d150c;border-bottom:5px solid #7d150c;
+  box-shadow:0 14px 24px -14px rgba(193,39,27,.85);
+}
+.primary::after{display:none}
+.primary:hover{transform:translateY(-2px);background:#a81f14}
+.ghost{
+  border:2px solid var(--steel-dark);background:var(--tin);color:var(--tin-ink);border-radius:8px;
+}
+.ghost:hover{transform:translateY(-2px);border-color:var(--turmeric)}
+.ghost.danger{color:var(--chilli)}
+.empty{
+  background:var(--tin);color:var(--tin-ink);
+  border:2px dashed var(--steel);border-top:10px solid var(--turmeric);border-radius:10px;
+}
+.empty p{color:var(--tin-muted)}
+form label{color:var(--tin-ink)}
+.check-label input{accent-color:var(--curry)}
+.form-error{background:#fbe3d3;color:#8a1d10;border-radius:7px}
+
+/* ---------- sheets / detail / shopping ---------- */
+.overlay{background:rgba(14,18,20,.68);backdrop-filter:none;-webkit-backdrop-filter:none}
+.sheet{
+  background:var(--tin);color:var(--tin-ink);
+  border:2px solid var(--steel-dark);border-top:12px solid var(--turmeric);
+  border-radius:12px 12px 0 0;
+}
+@media(min-width:760px){.sheet{border-radius:12px}}
+.sheet .muted,.detail-desc{color:var(--tin-muted)}
+.sheet-close{border:2px solid var(--steel-dark);background:var(--tin2);color:var(--tin-ink);border-radius:8px}
+.serving-row{
+  background:var(--tin2);border:2px solid var(--steel-line);border-left:8px solid var(--curry);
+  border-radius:9px;box-shadow:none;
+}
+.stepper button{border:2px solid var(--steel-dark);background:var(--tin);color:var(--tin-ink);border-radius:7px}
+.ing-list li,.shop-list li{border-radius:7px;animation:none}
+.ing-list li:hover,.shop-list li:hover{background:var(--tin2)}
+.ing-list .box,.shop-list .box{border:2px solid var(--steel);border-radius:5px}
+.ing-list li.done .box,.shop-list li.done .box{background:var(--curry);border-color:#174d1b}
+.ing-qty{color:var(--chilli)}
+.have-tag{background:var(--olive-soft);color:#1d5c22;border-radius:4px}
+body.dark .have-tag{color:#a9d69e}
+.steps li{
+  background:var(--tin2);border:2px solid var(--steel-line);border-radius:9px;
+  box-shadow:none;animation:none;
+}
+.steps li:hover{transform:translateX(3px)}
+.steps .num{
+  border:3px solid var(--steel);background:var(--turmeric);color:#2a1c00;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.45);
+}
+.steps li:nth-child(3n+2) .num{background:var(--chilli);color:#fff}
+.steps li:nth-child(3n+3) .num{background:var(--curry);color:#fff}
+.steps li.done .num{background:var(--curry);color:#fff}
+.progress-line{height:10px;border-radius:4px;background:var(--tin2);border:1px solid var(--steel-line)}
+.progress-line i{border-radius:3px;background:repeating-linear-gradient(90deg,var(--turmeric) 0 10px,var(--chilli) 10px 20px)}
+.timer-card{
+  background:linear-gradient(180deg,#394247,#232a2e);color:#f7f1e3;
+  border:2px solid var(--steel-dark);border-top:10px solid var(--chilli);border-radius:10px;
+}
+.timer-card h3{color:var(--turmeric)}
+.timer-display{color:#f7f1e3}
+.timer-bar{border-radius:4px;background:rgba(255,255,255,.16)}
+.timer-bar i{border-radius:3px;background:var(--turmeric)}
+.timer-btns button{
+  border:2px solid var(--steel);background:rgba(255,255,255,.07);color:#f7f1e3;border-radius:7px;
+  font-family:var(--round);font-weight:800;
+}
+.shop-from{color:var(--tin-muted)}
+footer{color:var(--muted)}
+footer a{color:var(--turmeric)}
+.toast{
+  background:#394247;color:#f7f1e3;border:2px solid var(--turmeric);
+  border-radius:8px;font-family:var(--round);font-weight:800;
+}
+
+@media(max-width:620px){
+  .hero{padding:20px 18px 22px}
+  .spice-row{gap:8px;margin-bottom:15px}
+  .spice-row i{width:38px;height:38px;border-width:3px}
+  .card{padding:19px}
+  .recipe{padding:28px 17px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;animation:none}
+}
